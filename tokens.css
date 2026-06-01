@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Tailwind v4 `@theme` — every var here becomes a utility
+ * (e.g. `--color-accent` → `bg-(--color-accent)` / `text-(--color-accent)`).
+ *
+ * To re-skin for another service: change the values below. Keep the names.
+ * Foreground colors are tuned for WCAG AA against `--color-bg` — re-check
+ * contrast if you change the base.
+ */
+@theme {
+  /* purple base */
+  --color-bg: #150825;
+  --color-bg-elev: #1f0e35;
+
+  /* foreground — all WCAG AA against bg */
+  --color-fg: #f4eeff;          /* 16:1 — body text */
+  --color-fg-muted: #b8aedb;    /* 8.1:1 — secondary text */
+  --color-fg-faint: #8a7eb8;    /* 4.6:1 — tertiary labels (still AA) */
+
+  /* accent (cyan-ish that pops against purple) */
+  --color-accent: #5eead4;
+  --color-accent-hi: #99f6e4;
+  --color-accent-soft: rgba(94, 234, 212, 0.16);
+
+  /* state */
+  --color-orange: #fb923c;
+  --color-red: #fb7185;
+
+  --color-border: rgba(244, 238, 255, 0.10);
+  --color-border-strong: rgba(244, 238, 255, 0.20);
+  --color-card: rgba(244, 238, 255, 0.04);
+  --color-card-hover: rgba(244, 238, 255, 0.07);
+
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-mono), monospace;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Emil's curves — punchier than CSS built-ins. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hi);
+}
+
+/* Tabular figures for counters */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Universal :active feedback on anything role-buttoned. */
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+button,
+[role="button"] {
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+  will-change: transform;
+}
+
+a {
+  transition: color 160ms var(--ease-out);
+}
+
+input,
+textarea {
+  transition: border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

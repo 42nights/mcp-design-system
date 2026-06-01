@@ -1,0 +1,28 @@
+{
+  "name": "mcp-design-system",
+  "version": "0.1.0",
+  "description": "Purple/cyan Next.js App Router design system — tokens, animated dither + star-field background, generic nav, and primitives. Copy-paste source, no build step.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "nextjs",
+    "tailwindcss",
+    "app-router",
+    "tokens"
+  ],
+  "peerDependencies": {
+    "next": ">=15",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@paper-design/shaders-react": "^0.0.76",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4"
+  }
+}

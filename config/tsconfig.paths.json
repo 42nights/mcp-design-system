@@ -1,0 +1,9 @@
+{
+  "//": "Merge this into your tsconfig.json compilerOptions if you want `@/` imports. The design-system files use relative imports, so this is optional.",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

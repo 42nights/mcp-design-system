@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env*
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
